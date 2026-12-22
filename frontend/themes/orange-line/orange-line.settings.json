@@ -1,0 +1,24 @@
+{
+  "name": "orange-line",
+  "like": "neutral",
+  "mode": "light-only",
+  "settings": [
+    {
+      "thing": "--color-background-body",
+      "value": "#F8F6F2",
+      "source": "token"
+    },
+    {
+      "thing": "font",
+      "value": "Segoe UI, Tahoma, sans-serif",
+      "source": "dial"
+    },
+    {
+      "thing": "accent",
+      "value": "#B7430A",
+      "source": "dial"
+    }
+  ],
+  "lifted": [],
+  "palette": "a70aa7cead3208948f36881d956b2b92fc24ea35d12e6ffba7db692df7775dfc"
+}

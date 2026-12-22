@@ -1,0 +1,5 @@
+CREATE TABLE carriages(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,inventory_number text NOT NULL UNIQUE,kind text NOT NULL CHECK(kind IN ('сидячий','плацкарт','купе')),capacity int NOT NULL CHECK(capacity>0 AND capacity<=80),active boolean NOT NULL DEFAULT true,CHECK((kind='купе' AND capacity=36) OR (kind='плацкарт' AND capacity=54) OR (kind='сидячий' AND mod(capacity,4)=0)));
+CREATE TABLE trip_carriages(trip_id bigint NOT NULL REFERENCES trips,car int NOT NULL CHECK(car>0),carriage_id bigint NOT NULL REFERENCES carriages,PRIMARY KEY(trip_id,car),UNIQUE(trip_id,carriage_id));
+CREATE FUNCTION guard_carriage() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+ IF ROW(NEW.kind,NEW.capacity,NEW.inventory_number) IS DISTINCT FROM ROW(OLD.kind,OLD.capacity,OLD.inventory_number) AND EXISTS(SELECT 1 FROM trip_carriages WHERE carriage_id=OLD.id) THEN RAISE EXCEPTION 'Назначенный вагон нельзя менять; используйте архив'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER carriage_history BEFORE UPDATE ON carriages FOR EACH ROW EXECUTE FUNCTION guard_carriage();

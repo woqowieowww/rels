@@ -1,0 +1,6 @@
+label>input,label>select,.seat{border-color:var(--color-border-emphasized)}
+.seat:disabled{opacity:.7}
+.app-main table{font-family:var(--font-family-body,"Segoe UI",Tahoma,Arial,sans-serif)}
+.astryx-field-label{flex-direction:row;gap:0;justify-content:flex-start}
+.ticket h2,.trip-context p,.workspace th,.notice p{overflow-wrap:anywhere}
+.seat[aria-pressed=true]:hover{background:var(--color-accent);color:var(--color-on-accent)}
